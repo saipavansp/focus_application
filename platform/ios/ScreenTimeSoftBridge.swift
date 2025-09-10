@@ -19,6 +19,9 @@ class Instance: NSObject, FlutterPlugin {
             result(nil)
         case "isPlatformReady":
             result(true)
+        case "listInstalledApps":
+            // iOS: cannot list installed apps without private APIs. Return empty and rely on manual entry or curated list.
+            result([])
         case "getScreenTime":
             // Soft stub returns 0 for now
             result(0)

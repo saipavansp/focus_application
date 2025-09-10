@@ -28,7 +28,6 @@ class _ChooseTaskScreenState extends State<ChooseTaskScreen> {
               items: const [
                 DropdownMenuItem(value: TaskType.mathQuiz, child: Text('Math Quiz')),
                 DropdownMenuItem(value: TaskType.breathing60, child: Text('Breathing (60s)')),
-                DropdownMenuItem(value: TaskType.pushups, child: Text('Pushups')),
               ],
               onChanged: (v) => setState(() => _selected = v ?? TaskType.mathQuiz),
             ),

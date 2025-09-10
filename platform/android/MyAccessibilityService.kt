@@ -10,6 +10,7 @@ import android.os.Build
 import android.content.Context
 import android.content.pm.PackageManager
 import android.view.KeyEvent
+import android.content.Intent
 
 class MyAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -26,7 +27,7 @@ class MyAccessibilityService : AccessibilityService() {
         val now = System.currentTimeMillis()
         val wl = com.example.focus_application.WhitelistStore(this)
         val expiry = wl.getExpiry(pkg)
-        val guarded = com.example.focus_application.GuardedAppsStore.isGuarded(pkg)
+        val guarded = com.example.focus_application.GuardedAppsStore.isGuarded(this, pkg)
         if (guarded && (expiry <= now)) {
             val i = Intent(this, LockActivity::class.java)
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)

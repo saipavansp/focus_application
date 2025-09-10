@@ -23,6 +23,9 @@ class GateCompletionScreen extends StatelessWidget {
               const SizedBox(height: 8),
               if (success)
                 Text('Unlocked for $minutes minute${minutes == 1 ? '' : 's'}',
+                    style: Theme.of(context).textTheme.bodyLarge)
+              else
+                Text('Try again or pick a shorter session.',
                     style: Theme.of(context).textTheme.bodyLarge),
               const SizedBox(height: 24),
               ElevatedButton(

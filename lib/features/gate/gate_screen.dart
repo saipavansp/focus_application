@@ -33,21 +33,14 @@ class _GateScreenState extends State<GateScreen> {
   Future<void> _startTask() async {
     setState(() => _running = true);
     final settings = await SettingsRepo().load();
-    // If reps are passed via route, prefer pushups
-    final uri = Uri.base;
-    final repsParam = int.tryParse(uri.queryParameters['reps'] ?? '');
-    final TaskType typeUsed = repsParam != null && repsParam > 0
-        ? TaskType.pushups
-        : taskTypeFromString(settings.defaultTask);
+    final TaskType typeUsed = taskTypeFromString(settings.defaultTask);
     final Task task = TaskRegistry.byType(typeUsed);
     final int unlockMinutes = settings.defaultUnlockMinutes;
 
     final started = DateTime.now();
     final res = await task.run(
         context,
-        TaskConfig(
-            seconds: 60,
-            reps: repsParam != null && repsParam > 0 ? repsParam : 10));
+        TaskConfig(seconds: 60));
     final ended = DateTime.now();
 
     // record history

@@ -1,7 +1,6 @@
 import 'task_base.dart';
 import 'math_quiz_task.dart';
 import 'breathing_task.dart';
-import 'pushups_task.dart';
 import 'task_types.dart';
 
 class TaskRegistry {
@@ -13,8 +12,6 @@ class TaskRegistry {
         return MathQuizTask();
       case TaskType.breathing60:
         return BreathingTask();
-      case TaskType.pushups:
-        return PushupsTask();
     }
   }
 }

@@ -11,10 +11,12 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _index = 0;
+  final _homeKey = GlobalKey<HomeScreenState>();
+
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const HomeScreen(),
+      HomeScreen(key: _homeKey),
       const ChallengesScreen(),
       const ProfileScreen(),
     ];
@@ -29,13 +31,6 @@ class _MainShellState extends State<MainShell> {
         ],
         onDestinationSelected: (i) => setState(() => _index = i),
       ),
-      floatingActionButton: _index == 0
-          ? FloatingActionButton(
-              onPressed: () => HomeScreen.startAddChallengeFlow(context),
-              child: const Icon(Icons.add),
-            )
-          : null,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 }
